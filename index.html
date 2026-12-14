@@ -14,7 +14,7 @@
 </head>
 <body>
   <div class="app">
-    <header class="topbar">
+    <header class="topbar hidden">
       <button class="back hidden" id="btnBack" aria-label="Volver">‹</button>
       <h1 id="title">La Navaja</h1>
       <span class="step" id="stepLabel"></span>
@@ -22,14 +22,11 @@
 
     <main id="view"></main>
 
-    <nav class="tabbar">
-      <button class="tab active" data-tab="reservar"><span>✂</span>Reservar</button>
-      <button class="tab" data-tab="citas"><span>📅</span>Mis citas</button>
-      <button class="tab" data-tab="info"><span>ℹ</span>Info</button>
-    </nav>
+    <nav class="tabbar hidden" id="tabbar"></nav>
   </div>
 
   <div class="toast" id="toast"></div>
+  <script src="firebase-config.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

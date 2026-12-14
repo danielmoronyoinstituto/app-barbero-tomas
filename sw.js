@@ -1,7 +1,8 @@
-// Service worker: permite instalar la app y abrirla sin conexión
-const CACHE = "la-navaja-v1";
-const FILES = ["./", "./index.html", "./styles.css", "./app.js", "./manifest.json",
-  "./icons/icon-192.png", "./icons/icon-512.png"];
+// Service worker: permite instalar la app y abrirla sin conexión.
+// Cambia el número de versión cada vez que publiques cambios.
+const CACHE = "la-navaja-v3";
+const FILES = ["./", "./index.html", "./styles.css", "./app.js", "./firebase-config.js",
+  "./manifest.json", "./icons/icon-192.png", "./icons/icon-512.png"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)));
@@ -14,6 +15,13 @@ self.addEventListener("activate", e => {
   self.clients.claim();
 });
 
+// Solo se cachean los archivos propios; Firebase va siempre por la red.
 self.addEventListener("fetch", e => {
-  e.respondWith(caches.match(e.request).then(r => r || fetch(e.request)));
+  const url = new URL(e.request.url);
+  if (e.request.method !== "GET" || url.origin !== self.location.origin) return;
+  e.respondWith(
+    fetch(e.request)
+      .then(r => { const copy = r.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); return r; })
+      .catch(() => caches.match(e.request))
+  );
 });

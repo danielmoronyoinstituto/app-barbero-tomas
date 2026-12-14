@@ -88,5 +88,58 @@ main { flex: 1; padding: 4px 18px 110px; }
   padding: 12px 18px; border-radius: 12px; font-weight: 600; transition: transform .3s; z-index: 10; }
 .toast.show { transform: translate(-50%, env(safe-area-inset-top)); }
 
+/* ---------- Login ---------- */
+.login { display: flex; flex-direction: column; padding-top: calc(48px + env(safe-area-inset-top)); }
+.login .logo { width: 84px; height: 84px; border-radius: 24px; background: linear-gradient(135deg, #3a2d1d, #1d1915);
+  display: grid; place-items: center; font-size: 42px; margin: 0 auto 18px; border: 1px solid #3a2f22; }
+.login h2 { text-align: center; margin: 0 0 6px; font-size: 24px; }
+.login .sub { text-align: center; color: var(--muted); margin: 0 0 28px; }
+.login .sub.small { font-size: 12px; margin: 14px 0 0; }
+.req { color: var(--accent); }
+.field input.invalid { border-color: var(--danger); }
+.field input.valid { border-color: #3f6b41; }
+.error { color: var(--danger); font-size: 13px; min-height: 16px; }
+.pass-wrap { position: relative; }
+.pass-wrap input { width: 100%; padding-right: 50px; }
+.eye { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); font-size: 18px; padding: 8px; opacity: .7; }
+.remember { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 14px; margin: 2px 0 22px; }
+.remember input { accent-color: var(--accent); width: 18px; height: 18px; }
+.cta-login { background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: 16px; padding: 16px; border-radius: 14px; }
+.cta-login:disabled { opacity: .4; }
+
+/* ---------- Añadidos v3 ---------- */
+.between { display: flex; justify-content: space-between; align-items: center; margin: 2px 0 18px; }
+.between .remember { margin: 0; }
+.link, .links button { color: var(--accent); font-weight: 600; font-size: 14px; padding: 4px 0; }
+.links { text-align: center; color: var(--muted); font-size: 14px; margin: 18px 0 0; }
+.form-msg { min-height: 0; margin: 0 0 12px; font-size: 14px; text-align: center; }
+.form-msg.err { color: var(--danger); background: #3a1e1b; padding: 10px; border-radius: 10px; }
+.form-msg.ok { color: var(--ok); background: #1e2f1f; padding: 10px; border-radius: 10px; }
+.banner { background: #2b2418; border: 1px solid #4a3b22; border-radius: 14px; padding: 12px 14px; font-size: 14px;
+  line-height: 1.45; margin-bottom: 16px; color: #e9dcc6; }
+.banner.demo { font-size: 13px; }
+.banner-actions { display: flex; gap: 8px; margin-top: 10px; }
+.banner-actions button { background: var(--card2); padding: 8px 12px; border-radius: 10px; font-size: 13px; font-weight: 600; }
+.toast.err { background: var(--danger); color: #fff; }
+.spinner { width: 34px; height: 34px; margin: 0 auto; border-radius: 50%; border: 3px solid var(--card2);
+  border-top-color: var(--accent); animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.cap { text-transform: capitalize; }
+.hint { color: var(--muted); font-size: 13px; margin-top: 14px; }
+.item.col { flex-direction: column; align-items: stretch; }
+.item-row { display: flex; gap: 14px; align-items: center; }
+.ico.hour { font-size: 14px; font-weight: 700; color: var(--accent); width: 58px; }
+.badge.confirmada { background: #2e3a2e; color: var(--ok); }
+.badge.completada { background: var(--card2); color: var(--muted); }
+.badge.no-show, .badge.cancelada { background: #3a1e1b; color: var(--danger); }
+.actions { display: flex; gap: 8px; margin-top: 12px; }
+.actions button { flex: 1; background: var(--card2); padding: 10px 4px; border-radius: 10px; font-size: 13px; font-weight: 600; }
+.actions button.danger { color: var(--danger); }
+.stats { display: flex; gap: 10px; margin: 16px 0; }
+.stats div { flex: 1; background: var(--card); border-radius: 14px; padding: 12px; text-align: center; }
+.stats b { display: block; font-size: 20px; color: var(--accent); }
+.stats small { color: var(--muted); }
+.meta a { color: var(--accent); text-decoration: none; }
+
 .info p { color: var(--muted); line-height: 1.5; }
 .info a { color: var(--accent); }
